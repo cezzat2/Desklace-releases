@@ -15,9 +15,24 @@ Get **`Desklace.exe`** from the [latest release](https://github.com/cezzat2/Desk
 and run it on **both** computers. The *Desklace Setup* wizard walks you through the install – no
 administrator rights needed.
 
-- Windows 10 or 11, 64-bit. macOS is coming soon.
+- Windows 10 or 11, 64-bit.
 - Both computers on the same network. If Windows Firewall asks, allow Desklace on **private networks**.
 - Windows may show a SmartScreen warning because the app isn't code-signed yet: click *More info → Run anyway*.
+
+### Mac (beta)
+
+A Mac can be paired with a Windows PC: get **`Desklace-macOS-AppleSilicon.zip`** (M1 and newer) or
+**`Desklace-macOS-Intel.zip`** from the same release. macOS 12 or newer. It is new and not yet tested on many Macs.
+
+The Mac app isn't signed or notarized yet, so the first launch takes a few steps:
+
+1. Unzip it and move **Desklace** to the Applications folder.
+2. Apple silicon only, once in Terminal: `codesign --force --deep -s - /Applications/Desklace.app`
+3. Right-click Desklace and choose *Open → Open*. If macOS says the app is damaged, run
+   `xattr -dr com.apple.quarantine /Applications/Desklace.app` and try again.
+4. Allow Desklace under *System Settings → Privacy & Security → Accessibility* and *Input Monitoring*.
+
+The Mac app does not update itself yet: download the new zip from this page.
 
 Desklace keeps itself up to date from this page. Every update is checked against a signed manifest
 (`desklace-release.json`) before it is used.
