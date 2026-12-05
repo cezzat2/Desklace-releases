@@ -24,15 +24,18 @@ administrator rights needed.
 A Mac can be paired with a Windows PC: get **`Desklace-macOS-AppleSilicon.zip`** (M1 and newer) or
 **`Desklace-macOS-Intel.zip`** from the same release. macOS 12 or newer. It is new and not yet tested on many Macs.
 
-The Mac app isn't signed or notarized yet, so the first launch takes a few steps:
+The Mac app has a basic (ad-hoc) signature but isn't notarized by Apple, so the first launch takes a few steps:
 
 1. Unzip it and move **Desklace** to the Applications folder.
-2. Apple silicon only, once in Terminal: `codesign --force --deep -s - /Applications/Desklace.app`
-3. Right-click Desklace and choose *Open → Open*. If macOS says the app is damaged, run
-   `xattr -dr com.apple.quarantine /Applications/Desklace.app` and try again.
-4. Allow Desklace under *System Settings → Privacy & Security → Accessibility* and *Input Monitoring*.
+2. Right-click Desklace and choose *Open → Open*.
+3. Allow Desklace under *System Settings → Privacy & Security → Accessibility* and *Input Monitoring*.
 
-The Mac app does not update itself yet: download the new zip from this page.
+If macOS still refuses to open it, run these once in Terminal and try again:
+`xattr -dr com.apple.quarantine /Applications/Desklace.app` and
+`codesign --force --deep -s - /Applications/Desklace.app`
+
+From 0.9.6 on, a copy in the Applications folder updates itself from this page (a copy elsewhere shows
+a link to the new download). macOS may ask for the permissions again after an update.
 
 Desklace keeps itself up to date from this page. Every update is checked against a signed manifest
 (`desklace-release.json`) before it is used.
